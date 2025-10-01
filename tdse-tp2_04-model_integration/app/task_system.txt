@@ -1,0 +1,20 @@
+  task_system.c (task_system.h, task_system_attribute.h)
+   Non-Blocking & Update By Time Code -> System Modeling
+
+  task_system_interface.c (task_system_interface.h)
+   Non-Blocking Code
+
+...
+
+DOCUMENTACIÓN:
+
+Modela la máquina de estados del sistema.
+Utiliza una interfaz definida en task_system_interface.c para recibir eventos de los sensores
+(ver task_sensor.txt).
+
+En este caso se cuenta con 6 estados cíclicos: ST_SYS_IDLE y ST_SYS_ACTIVE_0X.
+
+Se utiliza la función any_event_task_system() para activar una bandera y almacenar el id
+del evento, sea el que fuese. Dentro de la máquina de estados, si se encuentra la bandera
+alzada, se evalua si el evento recibido tiene acción sobre el estado actual, y se actúa en 
+consecuencia. (Ver task_system.png)

@@ -1,0 +1,23 @@
+  task_actuator.c (task_actuator.h, task_actuator_attribute.h) 
+   Non-Blocking & Update By Time Code -> Actuator Modeling
+
+  task_actuator_interface.c (task_actuator_interface.h)
+   Non-Blocking Code
+
+...
+
+DOCUMENTACIÓN:
+
+Actuator recibe por medio de su interfaz eventos, con el id de led destino, de parte de task_system.c. 
+Estos eventos indican la forma en que debe comportarse el led. La máquina de estados, entonces, 
+oscila entre los cuatro comportamientos posibles: OFF, ON , BLINK , PULSE.
+
+Al igual que task_sensor, cuenta con dos estructuras: 
+
+p_task_actuator_cfg
+una estructura de configuración que contiene tiempos máximos, mínimos, etc de cada actuador. 
+p_task_actuator_dta
+Y una estructura de datos que contiene los ticks de cada actuador, su estado, su evento, etc.
+
+El manejo, al igual que en task_sensor, se hace mediante una lista de actuadores, cada uno con
+una de cada estructura.

@@ -1,0 +1,32 @@
+  task_sensor.c (task_sensor.h, task_sensor_attribute.h) 
+   Non-Blocking & Update By Time Code -> Sensor Modeling
+  
+...
+DOCUMENTACIÓN
+
+El archivo utiliza una combinación entre 
+p_task_sensor_cfg - configura pin asociado y valores maximos,
+					valor por defecto (pull up / pull down)
+y
+p_task_sensor_dta - Indica estado, evento y ticker
+
+Para cada sensor se itera sobre la maquina de estados propia del modelo:
+
+Los estados son UP , DOWN , RISING , FALLING
+
+El sensor en cuestión levanta un evento cuando el sistema pasa de:
+RISING a UP (signal_up) o de FALLING a DOWN (signal_down).
+
+CONEXIONADO
+
+Para los botones adicionales - BTN_B, C y D, se utiliza el mismo formato que el botón presoldado en la placa:
+
+R_pull_up = 4k7.
+
+Y se utilizan los pines D3 (PA10) , D4 (PB3) y D5 (PB5), respectivamente.
+
+Cada botón representa un sensor diferente, en este caso, y según la configuración utilizada:
+
+BTN_B (D3) -> LOOP DETECTOR
+BTN_C (D4)-> MANUAL BUTTON
+BTN_D (D5)-> IR DETECTOR

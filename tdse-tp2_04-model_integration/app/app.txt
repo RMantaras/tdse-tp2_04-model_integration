@@ -1,0 +1,49 @@
+  app.c (app.h)
+   Endless loops, which execute tasks with fixed computing time. This 
+   sequential execution is only deviated from when an interrupt event occurs.
+   Cyclic Executive (Update by Time Code, period = 1mS)
+
+...
+DOCUMENTACIÓN
+
+En el main.c
+ 
+se importan logger.h y app.h. 
+Se configura el logger que es el que muestra mensajes en consola, y semihosting que permite mostrarlos
+mientras se ejecuta el programa
+initialise_monitor_handles() es una libreria de semihosting que habilita.
+despues se inicializa app.init y se va actualizando en un bucle infinito con app.update
+
+En app.c
+
+se definen constantes
+se define un tipo estructura task_cfg_t que tiene un puntero a funcion de inicializacion, 
+un puntero a funcion de actualizacion y un puntero a parametros
+Se define la estructura task_dta_t que tiene la variable WCET (worst case execution time en milisengundos)
+Se crea la lista de task_cfg_t que se llama task_cfg_list[] y tiene al sensor, a system, y  aactuador, que entiendo se importan
+de sus determinadas librerias.
+Se define TASK_QTY que es la division entre lo que "pesa" la lista task_cfg_list entre el tipo task_cfg_t. en este caso es 3 (es la cantidad de elementos de la lista)
+
+En app.init
+
+Se Muestran mensajes en la consola prefijados y se inicializa g_app_cnt a 0
+Se inicia el contador de ciclos
+se hace un for de 0 a la cantidad de elementos de la lista task_cfg_list[];y por cada elemento se inicializa con la funcion de inicializacion
+ademas se inicializan los WCET de cada una en 0.
+se desactivan las interrupciones con __asm("CPSID i")
+se inicializan las demas variables con los valores de inicializacion globales...
+g_app_tick_cnt para el "tick de la app"
+g_task_sensor_tick_cnt  g_task_system_tick_cnt   g_task_actuator_tick_cnt parael tick de las 3 funciones
+Se vuelven a habilitar las interrupciones con __asm("CPSIE i");
+
+En app.update
+
+si g_app_tick_cnt es mayor a 0 se resta 1.
+si se resto 1, entra en un while
+	donde se suma 1 a g_app_cnt++
+	y entra en un for de la lista de funciones (sensores, sistema, actuador)
+		aca se llama a la funcion actualizar de cada una, se toma el tiempo que le tomo con cycle_counter_get_time_us()
+		se guarda ese dato donde corresponde
+		y al tiempo mas grande se lo guarda en WCET
+
+despues se define la funcion HAL_SYSTICK_Callback que suma uno a todos los contadores
